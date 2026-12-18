@@ -53,9 +53,11 @@ its domain here and restart. This is the single most common change request.
 
 Caching has two independent tiers: a hard **4 GB disk cache** (`cache_dir aufs … 4096`, a firm
 requirement — do not raise it) and a separate **4 GB in-memory** hot cache (`cache_mem`).
-`cache_mem` was reduced from 8 GB to 4 GB: this host has 15 GB total RAM shared with other
-containers, Squid grows into the limit and never releases it, and pushing the box into swap
-would cost far more latency than the extra memory cache saves.
+`cache_mem` was reduced from 8 GB to 4 GB when this host had only 15 GB total RAM shared
+with other containers: Squid grows into the limit and never releases it, and pushing the box
+into swap would cost far more latency than the extra memory cache saves. The host now has
+**92 GB RAM** (as of 2026-12-18), so that constraint no longer binds — raising `cache_mem`
+is an option, but keep the never-releases behavior in mind when sizing it.
 
 Access is restricted to localhost + private LAN ranges via `http_access`; widening to all
 clients means replacing those rules with `http_access allow all` (open proxy).

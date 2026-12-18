@@ -17,7 +17,7 @@ fetches the internet on their behalf, caching what it can.
 - **HTTPS tunneling** via the `CONNECT` method.
 - **SSL-bump**: decrypts HTTPS so responses are cacheable (needs a trusted CA — see below).
 - **Selective splicing**: cert-pinned / session-bound sites (Mozilla, Google, …) bypass decryption.
-- **Caching tuned for performance**: 4 GB `aufs` disk cache + 8 GB in-memory hot cache, heap eviction, request collapsing.
+- **Caching tuned for performance**: 4 GB `aufs` disk cache + 4 GB in-memory hot cache, heap eviction, request collapsing.
 - **LAN-scoped access control** by default (private ranges + localhost).
 - Self-initializing cache and cert DB; survives `docker compose restart`.
 
@@ -36,7 +36,7 @@ fetches the internet on their behalf, caching what it can.
                          │     │          cache, re-encrypt)   ▼      │
                          │     │                            SPLICE    │
                          │     ▼                          (pass-thru) │
-                         │   cache:  8 GB RAM  +  4 GB disk (aufs)    │
+                         │   cache:  4 GB RAM  +  4 GB disk (aufs)    │
                          └──────────────────────┬───────────────────-┘
                                                 ▼
                                             Internet
@@ -146,7 +146,7 @@ Without this, bumped HTTPS sites fail with `SEC_ERROR_UNKNOWN_ISSUER`. Copy
 | Setting | Value | Notes |
 |---|---|---|
 | `cache_dir aufs … 4096` | **4 GB disk cap** | `aufs` = threaded async I/O (good on HDDs) |
-| `cache_mem` | **8 GB** | In-RAM hot-object cache, separate from the disk cap |
+| `cache_mem` | **4 GB** | In-RAM hot-object cache, separate from the disk cap |
 | `maximum_object_size` | 512 MB | Largest cacheable object |
 | `maximum_object_size_in_memory` | 16 MB | Largest object kept in RAM |
 | `cache_replacement_policy` | heap LFUDA | Maximizes byte hit-ratio on disk |
